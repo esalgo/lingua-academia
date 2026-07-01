@@ -1,0 +1,114 @@
+.stats-main {
+    max-width: 720px;
+    width: 100%;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 16px;
+}
+
+/* Top summary cards */
+.stats-top {
+    display: flex;
+    gap: 16px;
+}
+
+.stat-card {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #5a6a7a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.stat-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #1a3c5e;
+}
+
+/* Chart sections */
+.chart-section {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 24px 20px;
+}
+
+.chart-section h3 {
+    color: #1a3c5e;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+/* Bar chart — pure CSS, no libraries */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-label {
+    width: 100px;
+    font-size: 0.85rem;
+    color: #1f2d3d;
+    text-align: right;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bar-track {
+    flex: 1;
+    background: #f0f3f7;
+    border-radius: 4px;
+    height: 28px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #1a3c5e;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    transition: width 0.5s ease;
+    min-width: 32px;
+}
+
+.bar-fill span {
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .stats-top {
+        flex-direction: column;
+    }
+
+    .bar-label {
+        width: 72px;
+        font-size: 0.75rem;
+    }
+}

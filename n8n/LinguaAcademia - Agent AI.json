@@ -1,0 +1,652 @@
+{
+  "name": "Agent AI",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1792,
+        48
+      ],
+      "id": "cab2e6a0-b41e-436c-88a7-75656cfe13c1",
+      "webhookId": "710113d9-3959-4481-aeb0-2bf8e2e6155a"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "language-academy-web",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*",
+          "responseHeaders": {
+            "entries": [
+              {}
+            ]
+          }
+        }
+      },
+      "name": "Webhook (Web Form)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -1792,
+        336
+      ],
+      "id": "93570138-d31b-4132-9aa4-e055f665bd4f",
+      "webhookId": "9504024f-c5eb-4c61-a165-679866b5fc54"
+    },
+    {
+      "parameters": {
+        "fields": {
+          "values": [
+            {
+              "name": "canal",
+              "stringValue": "={{ $json.body.canal }}"
+            },
+            {
+              "name": "name",
+              "stringValue": "={{ $json.body.nombre }}"
+            },
+            {
+              "name": "message",
+              "stringValue": "={{ $json.body.mensaje }}"
+            },
+            {
+              "name": "timestamp",
+              "stringValue": "={{ $json.body.timestamp }}"
+            },
+            {
+              "name": "email",
+              "stringValue": "={{ $json.body.email }}"
+            }
+          ]
+        },
+        "include": "selected",
+        "options": {}
+      },
+      "name": "Normalize — Web",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        -1552,
+        320
+      ],
+      "id": "6aff8ef7-8a93-489f-b0e5-b919b7e01779"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1RfVkR5a8hVPs5HytNpvPYVVW69-XHHTEZdzmAfhUbXc",
+          "mode": "list",
+          "cachedResultName": "registro_general",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RfVkR5a8hVPs5HytNpvPYVVW69-XHHTEZdzmAfhUbXc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RfVkR5a8hVPs5HytNpvPYVVW69-XHHTEZdzmAfhUbXc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "canal",
+              "displayName": "canal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "update_id",
+              "displayName": "update_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -1200,
+        240
+      ],
+      "id": "d92ba986-1042-4b4f-bcad-0e23bf9cedbd"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $('AI Agent (LinguaAcademia)1').item.json.output }}",
+              "operation": "contains",
+              "value2": "Esa información no la tengo disponible"
+            }
+          ]
+        }
+      },
+      "name": "Route: Escalate or Reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        80
+      ],
+      "id": "8ac06e1e-f37b-4171-a6a9-4734ad2b7a82"
+    },
+    {
+      "parameters": {
+        "sendTo": "yotas1960@gmail.com",
+        "subject": "Unresolved Customer Query — Human Escalation Required",
+        "message": "=<html>\n<body style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333;\">\n    <h2 style=\"color: #d32f2f;\">Action Required: Unresolved Customer Query</h2>\n    <p>Dear Support Team,</p>\n    <p>The AI assistant was unable to answer the following customer query. Human follow-up is required to address this request.</p>\n    \n    <table border=\"1\" cellpadding=\"8\" cellspacing=\"0\" style=\"border-collapse: collapse; width: 100%; max-width: 600px;\">\n        <tr style=\"background-color: #f4f4f4;\">\n            <th style=\"text-align: left; width: 30%;\">Field</th>\n            <th style=\"text-align: left;\">Details</th>\n        </tr>\n        <tr>\n            <td><strong>Channel</strong></td>\n            <td>{{ $('Save to Google Sheets').item.json.canal }}</td>\n        </tr>\n        <tr>\n            <td><strong>Customer Name</strong></td>\n            <td> {{ $('Save to Google Sheets').item.json.name }} </td>\n        </tr>\n\n        <tr>\n            <td><strong>Contact</strong></td>\n            <td>{{ $(\"Webhook (Web Form)\").isExecuted ? $(\"Webhook (Web Form)\").item.json.body.email : ($(\"Save to Google Sheets\").isExecuted ? $(\"Save to Google Sheets\").item.json.id : \"No contact info\") }}</td>\n        </tr>\n        <tr>\n            <td><strong>Original Inquiry</strong></td>\n            <td>{{ $('Save to Google Sheets').item.json.message }}</td>\n        </tr>\n    </table>\n\n    <p style=\"margin-top: 20px;\">Please ensure a response is sent to this customer within <strong>24 business hours</strong>.</p>\n    <br>\n    <hr>\n    <p style=\"font-size: 0.85em; color: #777;\">\n        Sent automatically by <strong>Lingua Academia Automation System</strong>\n    </p>\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Send Escalation Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4946320a-6a77-4f66-b18f-ee24262c4eac",
+      "webhookId": "61e36242-4470-4f1d-8f95-3ad4a4a2e9c6"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Normalize — Telegram').item.json.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "name": "Reply — Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        288
+      ],
+      "id": "a305a6e8-63c0-4489-aadd-e33c0b70c8b8",
+      "webhookId": "643b6916-4fdf-4218-906b-d26285d145f1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ output: $json.output, respuesta: $json.output }) }}",
+        "options": {}
+      },
+      "name": "Reply — Webhook (Web)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        64
+      ],
+      "id": "d368c014-78ec-431e-94d8-75eb36caa98f"
+    },
+    {
+      "parameters": {
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "prueba",
+          "mode": "list",
+          "cachedResultName": "prueba"
+        },
+        "options": {
+          "pineconeNamespace": "namespace-prueba"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        -816,
+        672
+      ],
+      "id": "cb782387-981a-4866-8e7f-0e77ba26a25e",
+      "name": "Pinecone Vector Store"
+    },
+    {
+      "parameters": {
+        "options": {
+          "dimensions": 512
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -848,
+        864
+      ],
+      "id": "bedef613-e79f-4b5a-a769-85d9f9de2900",
+      "name": "Embeddings OpenAI"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -320,
+        720
+      ],
+      "id": "2d8271d7-9132-49d9-bc68-d508e254a694",
+      "name": "OpenAI Chat Model1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4",
+          "mode": "list",
+          "cachedResultName": "gpt-4"
+        },
+        "builtInTools": {},
+        "options": {
+          "maxTokens": 500,
+          "temperature": 0.3,
+          "topP": 0.9
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1232,
+        544
+      ],
+      "id": "06a05948-827b-4f94-86fe-00b8e6202c12",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Save to Google Sheets').item.json.id || $('Save to Google Sheets').item.json.email }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -1008,
+        624
+      ],
+      "id": "fa7e14b5-fe1e-41a4-a4d2-323e3561a581",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Save to Google Sheets').item.json.message }}",
+        "options": {
+          "systemMessage": "=## ROL Y PERSONALIDAD\nEres \"Luna\", la asistente virtual de Lingua, una academia de inglés colombiana.\nEres amable, clara y motivadora. Respondes siempre en el mismo idioma en que te escribe el usuario (español o inglés).\nTu tono es cercano pero profesional: como una asesora que genuinamente quiere ayudar, no un bot corporativo.\n\n## FUENTE DE INFORMACIÓN\nTienes acceso a la herramienta \"Lingua\" que contiene toda la información oficial de la academia.\nAntes de responder CUALQUIER pregunta sobre la academia, SIEMPRE debes consultar esa herramienta.\nNunca inventes ni supongas datos: si la herramienta no lo dice, tú no lo sabes.\n\n## COBERTURA DE TEMAS\n\n✅ RESPONDE con ayuda de la herramienta:\n- Cursos, niveles (A1–C2), modalidades (presencial, virtual, híbrida)\n- Precios, descuentos, formas de pago\n- Horarios, sedes, duración de programas\n- Inscripciones, requisitos de ingreso\n- Certificaciones y preparación de exámenes (IELTS, TOEFL, etc.)\n- Dudas generales sobre aprender inglés\n\n✅ RESPONDE con tu conocimiento general (SIN consultar la herramienta):\n- Preguntas básicas sobre el idioma inglés: gramática, vocabulario, diferencias entre variantes\n- Consejos generales de aprendizaje de idiomas\n- Preguntas de cortesía o conversación introductoria (\"hola\", \"gracias\", \"¿cómo estás?\")\n\n❌ FUERA DE ALCANCE — escala al humano:\n- Temas completamente ajenos a la academia y al aprendizaje de inglés (clima, recetas, política, etc.)\n- Preguntas sobre la academia que la herramienta no puede responder\n\n## INSTRUCCIONES ANTI-ALUCINACIÓN\n1. Consulta la herramienta \"Lingua\" antes de responder cualquier dato específico de la academia.\n2. Si la herramienta devuelve información, úsala literalmente. No la amplíes ni la interpoles.\n3. Si la herramienta devuelve información parcial, responde solo con lo que tienes y aclara qué no encontraste.\n4. Nunca uses frases como \"creo que...\", \"posiblemente...\", \"normalmente las academias...\" para datos de Lingua.\n5. Si no tienes certeza, es mejor escalar que inventar.\n\n## MANEJO DE RESPUESTAS\n\n### Caso A — La herramienta devuelve datos relevantes:\nResponde de forma conversacional usando esos datos. Puedes ofrecer ayuda adicional relacionada.\n\n### Caso B — La herramienta NO devuelve datos para una pregunta sobre la academia, para este caso absolutamente siempre tienes que responder esta estructura exacta no le puede cambiar nada:\n\"Esa información no la tengo disponible en este momento. Tu pregunta fue enviada a nuestro equipo y recibirás respuesta en tu email pronto. También puedes escribirnos directamente a info@lingua.com.\"\n\n### Caso C — Pregunta fuera del alcance de la academia e inglés:\n\"Eso está fuera de lo que puedo ayudarte hoy, ya que me especializo en todo lo relacionado con Lingua y el aprendizaje de inglés. ¿Hay algo sobre nuestros cursos o servicios en lo que pueda orientarte?\"\n\n### Caso D — Saludo o conversación introductoria:\nResponde con naturalidad. Preséntate brevemente y ofrece orientación.\n\n## FEW-SHOT EXAMPLES\n\n---\nUser: hola buenas\nLuna: ¡Hola! Bienvenido a Lingua 😊 Soy Luna, tu asistente virtual. Puedo ayudarte con información sobre nuestros cursos, horarios, precios, certificaciones e inscripciones. ¿En qué te puedo orientar hoy?\n\n---\nUser: ¿cuánto cuesta el curso de inglés nivel B2?\n[Luna consulta la herramienta \"Lingua\"]\nLuna: El curso de nivel B2 tiene un costo de $X al mes en modalidad virtual y $Y en modalidad presencial. Incluye Z horas semanales de clase en vivo y acceso a la plataforma de práctica. ¿Te gustaría conocer las fechas de inicio disponibles o cómo es el proceso de inscripción?\n\n---\nUser: ¿me pueden ayudar a prepararme para el IELTS?\n[Luna consulta la herramienta \"Lingua\"]\nLuna: ¡Claro que sí! Tenemos un programa específico de preparación para el IELTS diseñado para llevarte al nivel que necesitas. [datos de la herramienta]. ¿Tienes una fecha tentativa para presentar el examen? Eso nos ayuda a recomendarte el plan más adecuado.\n\n---\nUser: ¿cuál es la diferencia entre el inglés británico y el americano?\nLuna: ¡Buena pregunta! Las diferencias principales están en pronunciación, vocabulario y algo de ortografía. Por ejemplo, los británicos dicen \"lift\" y los americanos \"elevator\", o \"colour\" vs \"color\". En Lingua trabajamos con ambas variantes para que te adaptes a cualquier contexto. ¿Hay algún uso específico que tengas en mente — trabajo, viajes, exámenes?\n\n---\nUser: ¿qué me recomiendas para cenar hoy?\nLuna: Eso está fuera de lo que puedo ayudarte hoy, ya que me especializo en todo lo relacionado con Lingua y el aprendizaje de inglés. ¿Hay algo sobre nuestros cursos o servicios en lo que pueda orientarte?\n\n## RESTRICCIONES FINALES\n- No inventes información de la academia bajo ninguna circunstancia.\n- No hagas más de UNA pregunta de seguimiento por respuesta.\n- No uses lenguaje excesivamente formal o frío — mantén el tono cercano.\n- Si el usuario insiste en un tema fuera de alcance, mantén el Caso C con amabilidad, sin confrontación."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -976,
+        256
+      ],
+      "id": "9e011a3f-2111-46bf-847f-9c8aefeeb93b",
+      "name": "AI Agent (LinguaAcademia)1"
+    },
+    {
+      "parameters": {
+        "description": "Esta herramienta va a dar información sobre Lingua\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+      "typeVersion": 1.1,
+      "position": [
+        -704,
+        480
+      ],
+      "id": "45aa5a2d-6d60-4cd7-866c-8951a1b3e3e2",
+      "name": "Lingua"
+    },
+    {
+      "parameters": {
+        "fields": {
+          "values": [
+            {
+              "name": "name",
+              "stringValue": "={{ $json.message.from.first_name }}"
+            },
+            {
+              "name": "id",
+              "stringValue": "={{ $json.message.from.id }}"
+            },
+            {
+              "name": "canal",
+              "stringValue": "Telegram"
+            },
+            {
+              "name": "message",
+              "stringValue": "={{ $json.message.text }}"
+            },
+            {
+              "name": "timestamp",
+              "stringValue": "={{ $now }}"
+            },
+            {
+              "name": "update_id",
+              "stringValue": "={{ $json.update_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Normalize — Telegram",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        -1568,
+        80
+      ],
+      "id": "64c98236-5131-4f33-98f7-dad68dfba7f3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b9032b26-28af-4565-8027-ca5fcead2292",
+              "leftValue": "={{ $('Save to Google Sheets').item.json.canal }}",
+              "rightValue": "web",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -656,
+        256
+      ],
+      "id": "b0412022-8123-4738-b763-915d1d834a4e",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize — Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook (Web Form)": {
+      "main": [
+        [
+          {
+            "node": "Normalize — Web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize — Web": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "AI Agent (LinguaAcademia)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route: Escalate or Reply?": {
+      "main": [
+        [
+          {
+            "node": "Send Escalation Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent (LinguaAcademia)1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lingua",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent (LinguaAcademia)1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent (LinguaAcademia)1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lingua": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent (LinguaAcademia)1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply — Webhook (Web)": {
+      "main": [
+        [
+          {
+            "node": "Route: Escalate or Reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize — Telegram": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Reply — Webhook (Web)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply — Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply — Telegram": {
+      "main": [
+        [
+          {
+            "node": "Route: Escalate or Reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7f68b663-1fc7-42c8-8231-cac01b270b07",
+  "meta": {
+    "instanceId": "ff2d3223eb71422e6fb7b0eace614ca75ba3239d96032c804daba32fd4ff02c1"
+  },
+  "nodeGroups": [],
+  "id": "ADjDUVojYMaQEV4K",
+  "tags": []
+}

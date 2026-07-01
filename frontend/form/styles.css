@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1f2d3d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: #1a3c5e;
+    color: white;
+    text-align: center;
+    padding: 28px 16px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+header p {
+    margin-top: 6px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Main */
+main {
+    max-width: 560px;
+    width: 100%;
+    margin: 40px auto;
+    background: white;
+    padding: 36px 28px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+main h2 {
+    color: #1a3c5e;
+    margin-bottom: 6px;
+}
+
+main p {
+    color: #5a6a7a;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #d0d8e4;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #1a3c5e;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+button {
+    padding: 12px;
+    background: #1a3c5e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14304f;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Response & Error */
+.response-box,
+.error-box {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.response-box {
+    background: #eaf4ee;
+    border-left: 4px solid #1e7e34;
+}
+
+.error-box {
+    background: #fdecea;
+    border-left: 4px solid #c0392b;
+    color: #c0392b;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 0.82rem;
+    color: #5a6a7a;
+    border-top: 1px solid #d0d8e4;
+    margin-top: auto;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    main {
+        margin: 20px 12px;
+        padding: 24px 16px;
+    }
+}

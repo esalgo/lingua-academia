@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaAcademia — Stats</title>
+  <link rel="stylesheet" href="./states.css" />
+  <link rel="stylesheet" href="../form/styles.css" />
+</head>
+<body>
+
+<header>
+  <h1>LinguaAcademia</h1>
+  <p>Dashboard — Message Statistics</p>
+</header>
+
+<main class="stats-main">
+  <div class="stats-top">
+    <div class="stat-card">
+      <span class="stat-label">Total Messages</span>
+      <span class="stat-value" id="totalCount">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Channels Tracked</span>
+      <span class="stat-value" id="channelCount">—</span>
+    </div>
+  </div>
+
+  <section class="chart-section">
+    <h3>Messages by Channel</h3>
+    <div id="canalChart" class="bar-chart"></div>
+  </section>
+
+  <section class="chart-section">
+    <h3>Messages per Day</h3>
+    <div id="dayChart" class="bar-chart"></div>
+  </section>
+
+  <div id="errorBox" class="error-box hidden">
+    <p id="errorText"></p>
+  </div>
+</main>
+
+<footer>
+  <p>LinguaAcademia &copy; 2025. All rights reserved.</p>
+</footer>
+
+<script src="./states.js"></script>
+</body>
+</html>
